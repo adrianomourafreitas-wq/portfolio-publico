@@ -1,1217 +1,1374 @@
-  <!DOCTYPE html>
-  <html lang="pt-BR">
-  <head>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Define a codificação de caracteres -->
   <meta charset="UTF-8" />
+
+  <!-- Título da página exibido na aba do navegador -->
   <title>Portfólio Análise de Dados | Adriano Moura</title>
+
+  <!-- Faz o layout se adaptar corretamente em celular/tablet -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Importa a fonte Great Vibes do Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 
   <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-
-
-  body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#0f172a;
-  color:#e5e7eb;
-  }
-
-header{
-  position: sticky;       /* mantém a barra presa no topo */
-  top: 0;
-  z-index: 1000;
-
-  padding: 30px 20px;
-  text-align: center;
-
-  background: linear-gradient(135deg,#2563eb,#1e40af);
-}
-
-
-/* LINHA ELEGANTE DO HEADER */
-header::after{
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:0;
-  width:100%;
-  height:2px;
-  background:linear-gradient(
-    90deg,
-    rgba(255,255,255,.05),
-    rgba(147,197,253,.8),
-    rgba(255,255,255,.05)
-  );
-  box-shadow:0 0 12px rgba(59,130,246,.6);
-}
-
-
-  header h1{font-size:2.2rem}
-
-  .scroller{width:100%;overflow:hidden;margin-top:10px}
-  .scroller span{
-  display:inline-block;
-  white-space:nowrap;
-  padding-left:100%;
-  color:#dbeafe;
-  animation:scrollText 15s linear infinite
-  }
-  @keyframes scrollText{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(-100%)}
-  }
-
-
-
-.grid{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  justify-content: center;
-  gap: 25px;
-  max-width: 1600px;
-  margin: 60px auto 120px;
-  padding: 0 20px;
-}
-
-
-
-@media (max-width:1400px){
-  .grid{grid-template-columns:repeat(3,1fr);}
-}
-@media (max-width:1000px){
-  .grid{grid-template-columns:repeat(2,1fr);}
-}
-@media (max-width:600px){
-  .grid{grid-template-columns:1fr;}
-}
-
-
-
-  .card{
-  position:relative;
-  border-radius:16px;
-  background:#020617;
-  padding:14px;
-  display:flex;
-  flex-direction:column;
-  }
-
-  .card::before{
-    content:"";
-    position:absolute;
-    inset:-2px;
-    border-radius:18px;
-    background:linear-gradient(270deg,#171A4A,#000020,#0303b5,#2F2C79);
-    background-size:400% 400%;
-    animation:borderAnim 6s linear infinite;
-    z-index:-1;
-
-    opacity:0;                 /* 🔴 INVISÍVEL por padrão */
-    transition:opacity .3s ease;
-  }
-
-  /* MOSTRA O EFEITO DE LUZ AO PASSAR O MOUSE */
-.card:hover::before{
-  opacity:1;
-}
-
-
-
-  @keyframes borderAnim{
-  0%{background-position:0% 50%}
-  100%{background-position:400% 50%}
-  }
-
-  .card:hover{transform:translateY(-6px);transition:.3s}
-
-  .image-box{
-  width:100%;
-  height:220px;
-  margin-bottom:12px;
-  background:#020617;
-  border-radius:12px;
-  overflow:hidden;
-  }
-
-  .image-box img{width:100%;height:100%;object-fit:contain}
-
-  .card h3{margin:10px 0;color:#93c5fd}
-  .card p{font-size:.95rem;line-height:1.5;margin-bottom:15px;color:#cbd5f5}
-
-.card-footer{
-  margin-top:auto;
-  padding-top:10px;
-  display:flex;
-  justify-content:center;
-}
-
-.card-footer a,
-.card-footer button{
-  width:100%;
-  max-width:220px;
-  text-decoration:none;
-  text-align:center;
-  padding:10px;
-  border-radius:8px;
-  background:#2563eb;
-  color:#fff;
-  font-weight:bold;
-  transition:.3s;
-  border:none;
-  cursor:pointer;
-  font-size:1rem;
-  font-family:inherit;
-}
-
-.card-footer a:hover,
-.card-footer button:hover{
-  background:#1d4ed8;
-}
-
-  footer{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  text-align:center;
-  padding:15px 20px;
-  font-size:.9rem;
-  color:#94a3b8;
-  background:#020617;
-  z-index:999;
-  }
-
-  #fullscreenBtn{
-  position:fixed;
-  top:20px;
-  right:20px;
-  z-index:9999;
-  width:44px;
-  height:44px;
-  border:none;
-  border-radius:10px;
-  background:#2563eb;
-  color:#fff;
-  font-size:20px;
-  cursor:pointer;
-  box-shadow:0 4px 12px rgba(0,0,0,.4);
-  transition:.3s;
-  }
-  #fullscreenBtn:hover{background:#1d4ed8;transform:scale(1.05)}
-
-  html,body{scrollbar-width:none;-ms-overflow-style:none}
-  html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
-
-  /* selo curriculo */
-  .btn-curriculo{
-  position:fixed;
-  top:-80px;
-  left:-40px;
-  width:220px;
-  height:220px;
-  z-index:9999;
-  }
-  .btn-curriculo img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  cursor:pointer;
-  filter:drop-shadow(0 0 8px rgba(0,0,0,.6));
-  transition:.25s;
-  }
-  .btn-curriculo img:hover{transform:scale(1.12)}
-
-  .video-avatar{
-    position: relative;
-    width: 140px;
-    height: 160px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    display: block;
-  }
-
-
-  .video-avatar iframe,
-  .video-avatar .foto{
-    position: absolute;
-    top: 20px;
-    left: 9px;
-    width: calc(100% - 30px);
-    height: calc(100% - 30px);
-    border-radius: 0;
-    object-fit: cover;
-  }
-
-  .video-avatar iframe{
-    z-index: 1;
-  }
-
-  .video-avatar .foto{
-    z-index: 2;
-  }
-
-  .video-avatar .moldura{
-    position: absolute;
-    top: -14px;
-    left: -14px;
-    width: calc(100% + 15px);
-    height: calc(100% + 40px);
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .video-avatar .play-text{
-    position:absolute;
-    bottom:-10px;
-    left:49%;
-    transform:translateX(-50%);
-    font-size:12px;
-    letter-spacing:1px;
-    padding:6px 30px;
-    background:rgba(0,0,0,.55);
-    color:#e5e7eb;
-    border-radius:20px;
-    z-index:4;
-    backdrop-filter:blur(6px);
-    pointer-events:none;
-    text-transform:uppercase;
-
-    white-space: nowrap;
-    letter-spacing: 2px;
-    width: fit-content;   /* ⬅ FUNDO AJUSTA AO TEXTO */
-  }
-
-
-  .video-avatar:hover .play-text{
-    background:rgba(37,99,235,.85);
-    transform:translateX(-50%) scale(1.05);
-  }
-
-  .video-avatar{
-    cursor:pointer;
-  }
-
-  .social-footer{
-    position:fixed;
-    bottom:0;
-    left:0;
-    width:100%;
-    height:70px;
-    background:#020617;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:30px;
-    z-index:999;
-  }
-
-  .social-footer img{
-    width:32px;
-    height:32px;
-    object-fit:contain;
-    opacity:.8;
-    transition:.3s;
-    cursor:pointer;
-  }
-
-  .social-footer img:hover{
-    transform:scale(1.2);
-    opacity:1;
-    filter:drop-shadow(0 0 8px #2563eb);
-  }
-
-  .nome{
-    margin-top:6px;
-    font-size:2rem;                 
-    color:#e0f2fe;
-    font-weight:400;
-    letter-spacing:1px;            
-    text-transform:none;           
-    text-shadow:0 0 12px rgba(59,130,246,.35);
-    font-family:'Montserrat', sans-serif;
-  }
-
-  /* logo do tipo do projeto */
-  .card .logo-tipo{
-    position:absolute;
-    top:8px; /* ⬅ vertical (sobe / desce) — NÃO mexa */
-    left:5px; /* ⬅ horizontal (esquerda / direita) — É AQUI */
-    width:34px;
-    height:34px;
-    background:#020617;
-    border-radius:8px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    z-index:5;
-    box-shadow:0 0 10px rgba(0,0,0,.6);
-  }
-
-  .card .logo-tipo img{
-    width:200px;
-    height:90px;
-    object-fit:contain;
-  }
-
-  /* animação suave da logo */
-  .card .logo-tipo img{
-    transition: transform .3s ease, filter .3s ease;
-  }
-
-  /* quando passar o mouse no card, só a logo reage */
-  .card:hover .logo-tipo img{
-    transform: scale(1.35);
-    filter: drop-shadow(0 0 12px rgba(59,130,246,.8));
-  }
-
-
-  .card{
-    background:#020617;                  /* cinza escuro elegante */
-    border:1px solid rgba(255,255,255,.06);
-    box-shadow:0 10px 40px rgba(0,0,0,.4);
-    transition: 
-      transform .25s ease-out,
-      border .3s ease,
-      box-shadow .3s ease,
-      background .3s ease;
-  }
-
-.certificados{
-  max-width:1200px;
-  margin:60px auto 120px;
-  padding:0 20px;
-}
-
-.certificados h2{
-  font-size:1.6rem;
-  color:#93c5fd;
-  margin-bottom:25px;
-  text-align:center;
-  letter-spacing:1px;
-}
-
-.certificados-grid{
-  display:flex;
-  gap:25px;
-  justify-content:center;
-  flex-wrap:wrap;
-}
-
-
-.btn-fixo-certificados{
-  position: absolute;
-  bottom: -57px;      /* sobe ou desce */
-  left: 50%;
-  transform: translateX(-50%);
-
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  z-index: 20;
-}
-
-.btn-fixo-certificados img{
-  width: 60px;       /* tamanho do ícone */
-  height: auto;
-}
-
-
-.btn-voltar{
-  margin: 20px auto -40px;      /* espaço fora do botão (topo / centro / baixo) */
-  display: inline-flex;       /* faz o botão se ajustar ao conteúdo */
-  align-items: center;        /* centraliza o texto na vertical */
-  gap: 8px;                   /* espaço entre ícone e texto (se tiver) */
-  position: fixed;   /* congela na tela */
-  bottom: 20px;      /* distância do fundo */
-  left: -40px;        /* distância da esquerda */
-  z-index: 9999;     /* garante que fique acima de tudo */
-
-  padding: 10px 18px;         /* tamanho interno do botão (altura / largura) */
-  border-radius: 999px;       /* deixa o botão bem arredondado */
-
- background: transparent; /* ⬅️ sem fundo */
-  color: #ffffff;             /* cor do texto */
-  font-weight: 600;           /* deixa o texto mais forte */
-  font-size: 14px;            /* tamanho do texto */
-
-  border: none;               /* remove borda padrão */
-  cursor: pointer;            /* vira “mãozinha” ao passar o mouse */
-
-  box-shadow: none; /* ⬅️ sem sombra */
-  transition: all .25s ease;  /* anima suavemente qualquer mudança */
-}
-
-.btn-voltar:hover{
-  transform: translateY(-2px); /* botão sobe levemente */
-  box-shadow: 0 10px 30px rgba(0,0,0,.25); /* sombra mais forte */
-  filter: brightness(1.1);     /* deixa o botão um pouco mais claro */
-}
-
-.btn-voltar img{
-  width: 200px;   /* tamanho da imagem */
-  height: 200px;  /* mantém proporção */
-}
-
-
-/* imagem do botão */
-.btn-fixo-certificados img{
-  width:150px;          /* ⬅ tamanho do botão */
-  height:auto;
-  transition:transform .3s ease, filter .3s ease;
-}
-
-/* efeito elegante ao passar o mouse */
-.btn-fixo-certificados:hover img{
-  transform:scale(1.1);
-  filter:drop-shadow(0 0 12px rgba(59,130,246,.8));
-}
-
-
-html{
-  overflow-x:hidden;
-}
-
-/* modal escondido */
-.modal-certificados{
-  position:fixed;
-  inset:0;
-  background:rgba(2,6,23,.75);
-  backdrop-filter:blur(6px);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:9999;
-}
-
-/* modal visível */
-.modal-certificados.ativo{
-  display:flex;
-}
-
-/* conteúdo do modal */
-.modal-conteudo{
-  background:#020617;
-  padding:20px;
-  border-radius:16px;
-
-  width:90%;
-  max-width:900px;          /* ⬅ MAIS LARGO */
-  max-height:90vh;          /* ⬅ NÃO PASSA DA TELA */
-
-  box-shadow:0 0 40px rgba(0,0,0,.6);
-  text-align:center;
-
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-
-
-/* botão fechar */
-.fechar-modal{
-  position:absolute;
-  top:14px;
-  right:18px;
-  cursor:pointer;
-  font-size:20px;
-  color:#93c5fd;
-}
-
-#viewerPDF{
-  width:100%;
-  height:8h; /* ocupa quase a tela toda */
-  border:none;
-  border-radius:14px;
-  background:#020617;
-}
-
-
-
-.lista-certificados{
-  list-style:none;
-  padding:0;
-  margin-top:20px;
-}
-
-.lista-certificados li{
-  margin-bottom:12px;
-}
-
-.lista-certificados a{
-  display:block;
-  padding:12px 16px;
-  border-radius:10px;
-  background:#020617;
-  color:#93c5fd;
-  text-decoration:none;
-  font-weight:600;
-  cursor:pointer;
-  transition:all .25s ease;
-  border:1px solid rgba(255,255,255,.08);
-}
-
-.lista-certificados a:hover{
-  background:#1e40af;
-  color:#ffffff;
-  transform:translateY(-2px);
-  box-shadow:0 0 12px rgba(59,130,246,.6);
-}
-
-#viewerCertificado{
-  max-width: 90vw;
-  max-height: 80vh;
-  object-fit: contain;
-  border-radius: 12px;
-  display: none;
-}
-
-/* esconder botões quando certificado estiver aberto */
-body.certificado-aberto #fullscreenBtn,
-body.certificado-aberto .btn-fixo-certificados,
-body.certificado-aberto .btn-voltar {
-  display: none !important;
-}
-
-
-/* quando certificado estiver aberto */
-body.certificado-aberto .btn-fixo-certificados,
-body.certificado-aberto #voltarProjetos,
-body.certificado-aberto #fullscreenBtn {
-  display: none;
-}
-
-/* ===========================
-   MODO TV / TELAS GRANDES
-=========================== */
-@media (min-width: 1600px){
-
-  body{
-    font-size: 1.15rem;
-  }
-
-  header h1{
-    font-size: 3rem;
-  }
-
-  .nome{
-    font-size: 2.6rem;
-  }
-
-  .grid{
-    max-width: 90vw;
-    gap: 40px;
-  }
-
-  .image-box{
-    height: 280px;
-  }
-
-  .card p{
-    font-size: 1.05rem;
-  }
-
-}
-
-@media (min-width: 1600px){
-  footer{
-    position: static;
-  }
-}
-
-/* =========================
-   MODAL DE VÍDEO CINEMATOGRÁFICO
-========================= */
-.video-avatar iframe,
-.video-avatar .foto,
-.video-avatar .moldura,
-.video-avatar .play-text{
-  pointer-events:none;
-}
-
-body.video-modal-open{
-  overflow:hidden;
-}
-
-.video-modal{
-  position:fixed;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  z-index:10000;
-
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-
-  background:
-    radial-gradient(circle at center, rgba(37,99,235,.10), rgba(2,6,23,.88) 55%),
-    rgba(2,6,23,.92);
-
-  backdrop-filter:blur(10px);
-  transition:
-    opacity .45s ease,
-    visibility .45s ease;
-}
-
-/* barras cinematográficas */
-.video-modal::before,
-.video-modal::after{
-  content:"";
-  position:absolute;
-  left:0;
-  width:100%;
-  height:0;
-  background:rgba(0,0,0,.92);
-  z-index:0;
-  transition:height .45s ease;
-}
-
-.video-modal::before{ top:0; }
-.video-modal::after{ bottom:0; }
-
-.video-modal.ativo{
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-}
-
-.video-modal.ativo::before,
-.video-modal.ativo::after{
-  height:54px;
-}
-
-.video-modal-box{
-  position:relative;
-  z-index:1;
-  width:min(1100px, 96vw);
-  padding:18px;
-  border-radius:24px;
-
-  background:
-    linear-gradient(180deg, rgba(15,23,42,.96), rgba(2,6,23,.98));
-  border:1px solid rgba(255,255,255,.08);
-
-  box-shadow:
-    0 30px 100px rgba(0,0,0,.70),
-    0 0 40px rgba(37,99,235,.12);
-
-  transform:translateY(36px) scale(.94);
-  opacity:0;
-
-  transition:
-    transform .55s cubic-bezier(.2,.8,.2,1),
-    opacity .45s ease,
-    box-shadow .35s ease;
-}
-
-.video-modal.ativo .video-modal-box{
-  transform:translateY(0) scale(1);
-  opacity:1;
-}
-
-.fechar-video{
-  position:absolute;
-  top:12px;
-  right:16px;
-  width:38px;
-  height:38px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  cursor:pointer;
-  z-index:3;
-
-  font-size:22px;
-  color:#93c5fd;
-  background:rgba(15,23,42,.72);
-  border:1px solid rgba(255,255,255,.10);
-
-  transition:
-    transform .25s ease,
-    background .25s ease,
-    color .25s ease,
-    box-shadow .25s ease;
-}
-
-.fechar-video:hover{
-  transform:scale(1.08);
-  color:#fff;
-  background:rgba(37,99,235,.30);
-  box-shadow:0 0 18px rgba(59,130,246,.35);
-}
-
-.video-player-wrap{
-  position:relative;
-  width:100%;
-  padding-top:56.25%;
-  border-radius:18px;
-  overflow:hidden;
-  background:#000;
-
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.05),
-    0 0 0 1px rgba(255,255,255,.04);
-}
-
-.video-player-wrap::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(to bottom, rgba(255,255,255,.05), transparent 22%, transparent 78%, rgba(0,0,0,.18)),
-    radial-gradient(circle at top, rgba(255,255,255,.07), transparent 40%);
-  pointer-events:none;
-  z-index:2;
-}
-
-.video-player-wrap iframe{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:none;
-
-  transform:scale(1.06);
-  opacity:.88;
-  transition:
-    transform .75s cubic-bezier(.2,.8,.2,1),
-    opacity .55s ease;
-}
-
-.video-modal.ativo .video-player-wrap iframe{
-  transform:scale(1);
-  opacity:1;
-}
-
-/* =========================
-   MODAL CURRÍCULO
-========================= */
-body.curriculo-modal-open{
-  overflow:hidden;
-}
-
-.curriculo-modal{
-  position:fixed;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  z-index:10001;
-
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-
-  background:
-    radial-gradient(circle at center, rgba(37,99,235,.08), rgba(2,6,23,.90) 55%),
-    rgba(2,6,23,.94);
-
-  backdrop-filter:blur(10px);
-  transition:
-    opacity .45s ease,
-    visibility .45s ease;
-}
-
-.curriculo-modal.ativo{
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-}
-
-.curriculo-modal-box{
-  position:relative;
-  width:min(1100px, 96vw);
-  height:min(88vh, 900px);
-  padding:18px;
-  border-radius:24px;
-
-  background:linear-gradient(180deg, rgba(15,23,42,.96), rgba(2,6,23,.98));
-  border:1px solid rgba(255,255,255,.08);
-
-  box-shadow:
-    0 30px 100px rgba(0,0,0,.70),
-    0 0 40px rgba(37,99,235,.12);
-
-  transform:translateY(30px) scale(.96);
-  opacity:0;
-
-  transition:
-    transform .55s cubic-bezier(.2,.8,.2,1),
-    opacity .45s ease;
-}
-
-.curriculo-modal.ativo .curriculo-modal-box{
-  transform:translateY(0) scale(1);
-  opacity:1;
-}
-
-.fechar-curriculo{
-  position:absolute;
-  top:12px;
-  right:16px;
-  width:38px;
-  height:38px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  cursor:pointer;
-  z-index:3;
-
-  font-size:22px;
-  color:#93c5fd;
-  background:rgba(15,23,42,.72);
-  border:1px solid rgba(255,255,255,.10);
-
-  transition:
-    transform .25s ease,
-    background .25s ease,
-    color .25s ease,
-    box-shadow .25s ease;
-}
-
-.fechar-curriculo:hover{
-  transform:scale(1.08);
-  color:#fff;
-  background:rgba(37,99,235,.30);
-  box-shadow:0 0 18px rgba(59,130,246,.35);
-}
-
-.curriculo-viewer-wrap{
-  width:100%;
-  height:100%;
-  margin-top:12px;
-  border-radius:18px;
-  overflow:hidden;
-  background:#0b1120;
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.05),
-    0 0 0 1px rgba(255,255,255,.04);
-}
-
-.curriculo-viewer-wrap iframe{
-  width:100%;
-  height:100%;
-  border:none;
-  background:#fff;
-}
-
-/* =========================
-   MODAL DOS PROJETOS
-========================= */
-body.projeto-modal-open{
-  overflow:hidden;
-}
-
-body.projeto-modal-open #fullscreenBtn,
-body.projeto-modal-open .btn-curriculo,
-body.projeto-modal-open .btn-fixo-certificados,
-body.projeto-modal-open .btn-voltar{
-  display:none !important;
-}
-
-.projeto-modal{
-  position:fixed;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  z-index:10002;
-
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-
-  background:
-    radial-gradient(circle at center, rgba(37,99,235,.08), rgba(2,6,23,.90) 55%),
-    rgba(2,6,23,.94);
-
-  backdrop-filter:blur(10px);
-  transition:
-    opacity .45s ease,
-    visibility .45s ease;
-}
-
-.projeto-modal.ativo{
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-}
-
-.projeto-modal-box{
-  position:relative;
-  width:min(1280px, 96vw);
-  height:min(88vh, 920px);
-  padding:18px;
-  border-radius:24px;
-
-  background:linear-gradient(180deg, rgba(15,23,42,.96), rgba(2,6,23,.98));
-  border:1px solid rgba(255,255,255,.08);
-
-  box-shadow:
-    0 30px 100px rgba(0,0,0,.70),
-    0 0 40px rgba(37,99,235,.12);
-
-  transform:translateY(30px) scale(.96);
-  opacity:0;
-
-  transition:
-    transform .55s cubic-bezier(.2,.8,.2,1),
-    opacity .45s ease;
-}
-
-.projeto-modal.ativo .projeto-modal-box{
-  transform:translateY(0) scale(1);
-  opacity:1;
-}
-
-.projeto-modal-topo{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  margin-bottom:14px;
-  padding-right:52px;
-}
-
-.projeto-modal-topo h3{
-  color:#e0f2fe;
-  font-size:1.15rem;
-  margin:0;
-}
-
-.projeto-modal-acoes{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-#abrirProjetoNovaAba{
-  text-decoration:none;
-  color:#fff;
-  background:#2563eb;
-  padding:10px 14px;
-  border-radius:10px;
-  font-weight:700;
-  transition:.25s ease;
-  white-space:nowrap;
-}
-
-#abrirProjetoNovaAba:hover{
-  background:#1d4ed8;
-}
-
-.fechar-projeto{
-  position:absolute;
-  top:12px;
-  right:16px;
-  width:38px;
-  height:38px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  cursor:pointer;
-  z-index:3;
-
-  font-size:22px;
-  color:#93c5fd;
-  background:rgba(15,23,42,.72);
-  border:1px solid rgba(255,255,255,.10);
-
-  transition:
-    transform .25s ease,
-    background .25s ease,
-    color .25s ease,
-    box-shadow .25s ease;
-}
-
-.fechar-projeto:hover{
-  transform:scale(1.08);
-  color:#fff;
-  background:rgba(37,99,235,.30);
-  box-shadow:0 0 18px rgba(59,130,246,.35);
-}
-
-.projeto-viewer-wrap{
-  width:100%;
-  height:calc(100% - 54px);
-  border-radius:18px;
-  overflow:hidden;
-  background:#0b1120;
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.05),
-    0 0 0 1px rgba(255,255,255,.04);
-}
-
-.projeto-viewer-wrap iframe{
-  width:100%;
-  height:100%;
-  border:none;
-  background:#fff;
-}
-
-@media (max-width: 700px){
-  .projeto-modal-topo{
-    flex-direction:column;
-    align-items:flex-start;
-    padding-right:0;
-  }
-
-  .projeto-modal-acoes{
-    width:100%;
-    justify-content:flex-start;
-    flex-wrap:wrap;
-  }
-
-  .projeto-modal-box{
-    height:min(86vh, 900px);
-  }
-}
-
-</style>
+    /* =========================================================
+       RESET BÁSICO
+       Remove margens/paddings padrão e aplica box-sizing global
+    ========================================================= */
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0
+    }
+
+    /* =========================================================
+       ESTILO GERAL DO BODY
+    ========================================================= */
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      background:#0f172a;
+      color:#e5e7eb;
+    }
+
+    /* =========================================================
+       HEADER PRINCIPAL
+       Fica fixo no topo com efeito sticky
+    ========================================================= */
+    header{
+      position: sticky;       /* mantém a barra presa no topo */
+      top: 0;
+      z-index: 1000;
+
+      padding: 30px 20px;
+      text-align: center;
+
+      background: linear-gradient(135deg,#2563eb,#1e40af);
+    }
+
+    /* =========================================================
+       LINHA ELEGANTE NA BASE DO HEADER
+    ========================================================= */
+    header::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:100%;
+      height:2px;
+      background:linear-gradient(
+        90deg,
+        rgba(255,255,255,.05),
+        rgba(147,197,253,.8),
+        rgba(255,255,255,.05)
+      );
+      box-shadow:0 0 12px rgba(59,130,246,.6);
+    }
+
+    /* Título principal do header */
+    header h1{
+      font-size:2.2rem
+    }
+
+    /* =========================================================
+       TEXTO ROLANTE ABAIXO DO NOME
+    ========================================================= */
+    .scroller{
+      width:100%;
+      overflow:hidden;
+      margin-top:10px
+    }
+
+    .scroller span{
+      display:inline-block;
+      white-space:nowrap;
+      padding-left:100%;
+      color:#dbeafe;
+      animation:scrollText 15s linear infinite
+    }
+
+    /* Animação horizontal do texto rolante */
+    @keyframes scrollText{
+      0%{transform:translateX(0)}
+      100%{transform:translateX(-100%)}
+    }
+
+    /* =========================================================
+       GRID DOS PROJETOS
+    ========================================================= */
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      justify-content: center;
+      gap: 25px;
+      max-width: 1600px;
+      margin: 60px auto 120px;
+      padding: 0 20px;
+    }
+
+    /* =========================================================
+       RESPONSIVIDADE DO GRID
+    ========================================================= */
+    @media (max-width:1400px){
+      .grid{grid-template-columns:repeat(3,1fr);}
+    }
+    @media (max-width:1000px){
+      .grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    /* =========================================================
+       CARD BASE DOS PROJETOS/CERTIFICADOS
+    ========================================================= */
+    .card{
+      position:relative;
+      border-radius:16px;
+      background:#020617;
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* Camada animada de borda luminosa do card */
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius:18px;
+      background:linear-gradient(270deg,#171A4A,#000020,#0303b5,#2F2C79);
+      background-size:400% 400%;
+      animation:borderAnim 6s linear infinite;
+      z-index:-1;
+
+      opacity:0;                 /* invisível por padrão */
+      transition:opacity .3s ease;
+    }
+
+    /* Mostra o brilho da borda quando passa o mouse */
+    .card:hover::before{
+      opacity:1;
+    }
+
+    /* Animação da borda */
+    @keyframes borderAnim{
+      0%{background-position:0% 50%}
+      100%{background-position:400% 50%}
+    }
+
+    /* Leve elevação do card no hover */
+    .card:hover{
+      transform:translateY(-6px);
+      transition:.3s
+    }
+
+    /* Caixa da imagem do projeto */
+    .image-box{
+      width:100%;
+      height:220px;
+      margin-bottom:12px;
+      background:#020617;
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    /* Imagem interna do projeto */
+    .image-box img{
+      width:100%;
+      height:100%;
+      object-fit:contain
+    }
+
+    /* Título do card */
+    .card h3{
+      margin:10px 0;
+      color:#93c5fd
+    }
+
+    /* Descrição do card */
+    .card p{
+      font-size:.95rem;
+      line-height:1.5;
+      margin-bottom:15px;
+      color:#cbd5f5
+    }
+
+    /* Rodapé do card */
+    .card-footer{
+      margin-top:auto;
+      padding-top:10px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* Botões e links do rodapé do card */
+    .card-footer a,
+    .card-footer button{
+      width:100%;
+      max-width:220px;
+      text-decoration:none;
+      text-align:center;
+      padding:10px;
+      border-radius:8px;
+      background:#2563eb;
+      color:#fff;
+      font-weight:bold;
+      transition:.3s;
+      border:none;
+      cursor:pointer;
+      font-size:1rem;
+      font-family:inherit;
+    }
+
+    /* Hover dos botões do card */
+    .card-footer a:hover,
+    .card-footer button:hover{
+      background:#1d4ed8;
+    }
+
+    /* =========================================================
+       FOOTER BASE FIXO
+    ========================================================= */
+    footer{
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      text-align:center;
+      padding:15px 20px;
+      font-size:.9rem;
+      color:#94a3b8;
+      background:#020617;
+      z-index:999;
+    }
+
+    /* =========================================================
+       BOTÃO FULLSCREEN
+    ========================================================= */
+    #fullscreenBtn{
+      position:fixed;
+      top:20px;
+      right:20px;
+      z-index:9999;
+      width:44px;
+      height:44px;
+      border:none;
+      border-radius:10px;
+      background:#2563eb;
+      color:#fff;
+      font-size:20px;
+      cursor:pointer;
+      box-shadow:0 4px 12px rgba(0,0,0,.4);
+      transition:.3s;
+    }
+
+    #fullscreenBtn:hover{
+      background:#1d4ed8;
+      transform:scale(1.05)
+    }
+
+    /* =========================================================
+       ESCONDE BARRA DE ROLAGEM
+    ========================================================= */
+    html,body{
+      scrollbar-width:none;
+      -ms-overflow-style:none
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar{
+      display:none
+    }
+
+    /* =========================================================
+       SELO / BOTÃO FIXO DO CURRÍCULO
+    ========================================================= */
+    .btn-curriculo{
+      position:fixed;
+      top:-80px;
+      left:-40px;
+      width:220px;
+      height:220px;
+      z-index:9999;
+    }
+
+    .btn-curriculo img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      cursor:pointer;
+      filter:drop-shadow(0 0 8px rgba(0,0,0,.6));
+      transition:.25s;
+    }
+
+    .btn-curriculo img:hover{
+      transform:scale(1.12)
+    }
+
+    /* =========================================================
+       BLOCO DO AVATAR/VÍDEO
+    ========================================================= */
+    .video-avatar{
+      position: relative;
+      width: 140px;
+      height: 160px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Posiciona vídeo e foto dentro do avatar */
+    .video-avatar iframe,
+    .video-avatar .foto{
+      position: absolute;
+      top: 20px;
+      left: 9px;
+      width: calc(100% - 30px);
+      height: calc(100% - 30px);
+      border-radius: 0;
+      object-fit: cover;
+    }
+
+    /* Camada do vídeo */
+    .video-avatar iframe{
+      z-index: 1;
+    }
+
+    /* Camada da foto */
+    .video-avatar .foto{
+      z-index: 2;
+    }
+
+    /* Moldura decorativa */
+    .video-avatar .moldura{
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: calc(100% + 15px);
+      height: calc(100% + 40px);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Texto "video de apresentação" */
+    .video-avatar .play-text{
+      position:absolute;
+      bottom:-10px;
+      left:49%;
+      transform:translateX(-50%);
+      font-size:12px;
+      letter-spacing:1px;
+      padding:6px 30px;
+      background:rgba(0,0,0,.55);
+      color:#e5e7eb;
+      border-radius:20px;
+      z-index:4;
+      backdrop-filter:blur(6px);
+      pointer-events:none;
+      text-transform:uppercase;
+
+      white-space: nowrap;
+      letter-spacing: 2px;
+      width: fit-content;   /* fundo ajusta ao texto */
+    }
+
+    /* Hover do texto do avatar */
+    .video-avatar:hover .play-text{
+      background:rgba(37,99,235,.85);
+      transform:translateX(-50%) scale(1.05);
+    }
+
+    /* Mostra cursor de clique no avatar */
+    .video-avatar{
+      cursor:pointer;
+    }
+
+    /* =========================================================
+       FOOTER SOCIAL
+    ========================================================= */
+    .social-footer{
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      height:70px;
+      background:#020617;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:30px;
+      z-index:999;
+    }
+
+    /* Ícones sociais */
+    .social-footer img{
+      width:32px;
+      height:32px;
+      object-fit:contain;
+      opacity:.8;
+      transition:.3s;
+      cursor:pointer;
+    }
+
+    /* Hover dos ícones sociais */
+    .social-footer img:hover{
+      transform:scale(1.2);
+      opacity:1;
+      filter:drop-shadow(0 0 8px #2563eb);
+    }
+
+    /* =========================================================
+       NOME ABAIXO DO TÍTULO
+    ========================================================= */
+    .nome{
+      margin-top:6px;
+      font-size:2rem;
+      color:#e0f2fe;
+      font-weight:400;
+      letter-spacing:1px;
+      text-transform:none;
+      text-shadow:0 0 12px rgba(59,130,246,.35);
+      font-family:'Montserrat', sans-serif;
+    }
+
+    /* =========================================================
+       LOGO DO TIPO DE PROJETO
+    ========================================================= */
+    .card .logo-tipo{
+      position:absolute;
+      top:8px;   /* ajuste vertical */
+      left:5px;  /* ajuste horizontal */
+      width:34px;
+      height:34px;
+      background:#020617;
+      border-radius:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:5;
+      box-shadow:0 0 10px rgba(0,0,0,.6);
+    }
+
+    .card .logo-tipo img{
+      width:200px;
+      height:90px;
+      object-fit:contain;
+    }
+
+    /* Animação suave da logo */
+    .card .logo-tipo img{
+      transition: transform .3s ease, filter .3s ease;
+    }
+
+    /* Reação da logo ao hover do card */
+    .card:hover .logo-tipo img{
+      transform: scale(1.35);
+      filter: drop-shadow(0 0 12px rgba(59,130,246,.8));
+    }
+
+    /* Reforça visual premium do card */
+    .card{
+      background:#020617;
+      border:1px solid rgba(255,255,255,.06);
+      box-shadow:0 10px 40px rgba(0,0,0,.4);
+      transition:
+        transform .25s ease-out,
+        border .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+    }
+
+    /* =========================================================
+       SEÇÃO DE CERTIFICADOS
+    ========================================================= */
+    .certificados{
+      max-width:1200px;
+      margin:60px auto 120px;
+      padding:0 20px;
+    }
+
+    .certificados h2{
+      font-size:1.6rem;
+      color:#93c5fd;
+      margin-bottom:25px;
+      text-align:center;
+      letter-spacing:1px;
+    }
+
+    .certificados-grid{
+      display:flex;
+      gap:25px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    /* =========================================================
+       BOTÃO FIXO DOS CERTIFICADOS
+    ========================================================= */
+    .btn-fixo-certificados{
+      position: absolute;
+      bottom: -57px;
+      left: 50%;
+      transform: translateX(-50%);
+
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .btn-fixo-certificados img{
+      width: 60px;
+      height: auto;
+    }
+
+    /* =========================================================
+       BOTÃO VOLTAR
+    ========================================================= */
+    .btn-voltar{
+      margin: 20px auto -40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: fixed;
+      bottom: 20px;
+      left: -40px;
+      z-index: 9999;
+
+      padding: 10px 18px;
+      border-radius: 999px;
+
+      background: transparent;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+
+      border: none;
+      cursor: pointer;
+
+      box-shadow: none;
+      transition: all .25s ease;
+    }
+
+    .btn-voltar:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      filter: brightness(1.1);
+    }
+
+    .btn-voltar img{
+      width: 200px;
+      height: 200px;
+    }
+
+    /* Imagem do botão de certificados */
+    .btn-fixo-certificados img{
+      width:150px;
+      height:auto;
+      transition:transform .3s ease, filter .3s ease;
+    }
+
+    /* Hover do botão de certificados */
+    .btn-fixo-certificados:hover img{
+      transform:scale(1.1);
+      filter:drop-shadow(0 0 12px rgba(59,130,246,.8));
+    }
+
+    /* Evita scroll horizontal */
+    html{
+      overflow-x:hidden;
+    }
+
+    /* =========================================================
+       MODAL DOS CERTIFICADOS
+    ========================================================= */
+    .modal-certificados{
+      position:fixed;
+      inset:0;
+      background:rgba(2,6,23,.75);
+      backdrop-filter:blur(6px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+    }
+
+    /* Estado ativo do modal */
+    .modal-certificados.ativo{
+      display:flex;
+    }
+
+    /* Conteúdo interno do modal */
+    .modal-conteudo{
+      background:#020617;
+      padding:20px;
+      border-radius:16px;
+
+      width:90%;
+      max-width:900px;
+      max-height:90vh;
+
+      box-shadow:0 0 40px rgba(0,0,0,.6);
+      text-align:center;
+
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    /* Botão de fechar do modal */
+    .fechar-modal{
+      position:absolute;
+      top:14px;
+      right:18px;
+      cursor:pointer;
+      font-size:20px;
+      color:#93c5fd;
+    }
+
+    /* Viewer PDF (mantido como está no código original) */
+    #viewerPDF{
+      width:100%;
+      height:8h; /* mantido como no original */
+      border:none;
+      border-radius:14px;
+      background:#020617;
+    }
+
+    /* Lista de certificados */
+    .lista-certificados{
+      list-style:none;
+      padding:0;
+      margin-top:20px;
+    }
+
+    .lista-certificados li{
+      margin-bottom:12px;
+    }
+
+    .lista-certificados a{
+      display:block;
+      padding:12px 16px;
+      border-radius:10px;
+      background:#020617;
+      color:#93c5fd;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      transition:all .25s ease;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .lista-certificados a:hover{
+      background:#1e40af;
+      color:#ffffff;
+      transform:translateY(-2px);
+      box-shadow:0 0 12px rgba(59,130,246,.6);
+    }
+
+    /* Imagem do certificado no modal */
+    #viewerCertificado{
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 12px;
+      display: none;
+    }
+
+    /* Esconde botões quando certificado está aberto */
+    body.certificado-aberto #fullscreenBtn,
+    body.certificado-aberto .btn-fixo-certificados,
+    body.certificado-aberto .btn-voltar {
+      display: none !important;
+    }
+
+    /* Reforço para esconder elementos quando certificado estiver aberto */
+    body.certificado-aberto .btn-fixo-certificados,
+    body.certificado-aberto #voltarProjetos,
+    body.certificado-aberto #fullscreenBtn {
+      display: none;
+    }
+
+    /* =========================================================
+       MODO TV / TELAS MUITO GRANDES
+    ========================================================= */
+    @media (min-width: 1600px){
+      body{
+        font-size: 1.15rem;
+      }
+
+      header h1{
+        font-size: 3rem;
+      }
+
+      .nome{
+        font-size: 2.6rem;
+      }
+
+      .grid{
+        max-width: 90vw;
+        gap: 40px;
+      }
+
+      .image-box{
+        height: 280px;
+      }
+
+      .card p{
+        font-size: 1.05rem;
+      }
+    }
+
+    /* Em telas muito grandes, o footer deixa de ser fixo */
+    @media (min-width: 1600px){
+      footer{
+        position: static;
+      }
+    }
+
+    /* =========================================================
+       MODAL DE VÍDEO CINEMATOGRÁFICO
+    ========================================================= */
+    .video-avatar iframe,
+    .video-avatar .foto,
+    .video-avatar .moldura,
+    .video-avatar .play-text{
+      pointer-events:none;
+    }
+
+    body.video-modal-open{
+      overflow:hidden;
+    }
+
+    .video-modal{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      z-index:10000;
+
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+
+      background:
+        radial-gradient(circle at center, rgba(37,99,235,.10), rgba(2,6,23,.88) 55%),
+        rgba(2,6,23,.92);
+
+      backdrop-filter:blur(10px);
+      transition:
+        opacity .45s ease,
+        visibility .45s ease;
+    }
+
+    /* Barras cinematográficas superior e inferior */
+    .video-modal::before,
+    .video-modal::after{
+      content:"";
+      position:absolute;
+      left:0;
+      width:100%;
+      height:0;
+      background:rgba(0,0,0,.92);
+      z-index:0;
+      transition:height .45s ease;
+    }
+
+    .video-modal::before{ top:0; }
+    .video-modal::after{ bottom:0; }
+
+    /* Estado visível do modal */
+    .video-modal.ativo{
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+    }
+
+    .video-modal.ativo::before,
+    .video-modal.ativo::after{
+      height:54px;
+    }
+
+    /* Caixa do modal de vídeo */
+    .video-modal-box{
+      position:relative;
+      z-index:1;
+      width:min(1100px, 96vw);
+      padding:18px;
+      border-radius:24px;
+
+      background:
+        linear-gradient(180deg, rgba(15,23,42,.96), rgba(2,6,23,.98));
+      border:1px solid rgba(255,255,255,.08);
+
+      box-shadow:
+        0 30px 100px rgba(0,0,0,.70),
+        0 0 40px rgba(37,99,235,.12);
+
+      transform:translateY(36px) scale(.94);
+      opacity:0;
+
+      transition:
+        transform .55s cubic-bezier(.2,.8,.2,1),
+        opacity .45s ease,
+        box-shadow .35s ease;
+    }
+
+    .video-modal.ativo .video-modal-box{
+      transform:translateY(0) scale(1);
+      opacity:1;
+    }
+
+    /* Botão fechar vídeo */
+    .fechar-video{
+      position:absolute;
+      top:12px;
+      right:16px;
+      width:38px;
+      height:38px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      cursor:pointer;
+      z-index:3;
+
+      font-size:22px;
+      color:#93c5fd;
+      background:rgba(15,23,42,.72);
+      border:1px solid rgba(255,255,255,.10);
+
+      transition:
+        transform .25s ease,
+        background .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .fechar-video:hover{
+      transform:scale(1.08);
+      color:#fff;
+      background:rgba(37,99,235,.30);
+      box-shadow:0 0 18px rgba(59,130,246,.35);
+    }
+
+    /* Área do player */
+    .video-player-wrap{
+      position:relative;
+      width:100%;
+      padding-top:56.25%;
+      border-radius:18px;
+      overflow:hidden;
+      background:#000;
+
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.05),
+        0 0 0 1px rgba(255,255,255,.04);
+    }
+
+    /* Camada de brilho/efeito sobre o player */
+    .video-player-wrap::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to bottom, rgba(255,255,255,.05), transparent 22%, transparent 78%, rgba(0,0,0,.18)),
+        radial-gradient(circle at top, rgba(255,255,255,.07), transparent 40%);
+      pointer-events:none;
+      z-index:2;
+    }
+
+    /* Iframe do vídeo */
+    .video-player-wrap iframe{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      border:none;
+
+      transform:scale(1.06);
+      opacity:.88;
+      transition:
+        transform .75s cubic-bezier(.2,.8,.2,1),
+        opacity .55s ease;
+    }
+
+    .video-modal.ativo .video-player-wrap iframe{
+      transform:scale(1);
+      opacity:1;
+    }
+
+    /* =========================================================
+       MODAL CURRÍCULO
+    ========================================================= */
+    body.curriculo-modal-open{
+      overflow:hidden;
+    }
+
+    .curriculo-modal{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      z-index:10001;
+
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+
+      background:
+        radial-gradient(circle at center, rgba(37,99,235,.08), rgba(2,6,23,.90) 55%),
+        rgba(2,6,23,.94);
+
+      backdrop-filter:blur(10px);
+      transition:
+        opacity .45s ease,
+        visibility .45s ease;
+    }
+
+    .curriculo-modal.ativo{
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+    }
+
+    /* Caixa do modal currículo */
+    .curriculo-modal-box{
+      position:relative;
+      width:min(1100px, 96vw);
+      height:min(88vh, 900px);
+      padding:18px;
+      border-radius:24px;
+
+      background:linear-gradient(180deg, rgba(15,23,42,.96), rgba(2,6,23,.98));
+      border:1px solid rgba(255,255,255,.08);
+
+      box-shadow:
+        0 30px 100px rgba(0,0,0,.70),
+        0 0 40px rgba(37,99,235,.12);
+
+      transform:translateY(30px) scale(.96);
+      opacity:0;
+
+      transition:
+        transform .55s cubic-bezier(.2,.8,.2,1),
+        opacity .45s ease;
+    }
+
+    .curriculo-modal.ativo .curriculo-modal-box{
+      transform:translateY(0) scale(1);
+      opacity:1;
+    }
+
+    /* Botão fechar currículo */
+    .fechar-curriculo{
+      position:absolute;
+      top:12px;
+      right:16px;
+      width:38px;
+      height:38px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      cursor:pointer;
+      z-index:3;
+
+      font-size:22px;
+      color:#93c5fd;
+      background:rgba(15,23,42,.72);
+      border:1px solid rgba(255,255,255,.10);
+
+      transition:
+        transform .25s ease,
+        background .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .fechar-curriculo:hover{
+      transform:scale(1.08);
+      color:#fff;
+      background:rgba(37,99,235,.30);
+      box-shadow:0 0 18px rgba(59,130,246,.35);
+    }
+
+    /* Área que contém o iframe do currículo */
+    .curriculo-viewer-wrap{
+      width:100%;
+      height:100%;
+      margin-top:12px;
+      border-radius:18px;
+      overflow:hidden;
+      background:#0b1120;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.05),
+        0 0 0 1px rgba(255,255,255,.04);
+    }
+
+    .curriculo-viewer-wrap iframe{
+      width:100%;
+      height:100%;
+      border:none;
+      background:#fff;
+    }
+
+    /* =========================================================
+       MODAL DOS PROJETOS
+    ========================================================= */
+    body.projeto-modal-open{
+      overflow:hidden;
+    }
+
+    /* Esconde botões externos quando o modal do projeto está aberto */
+    body.projeto-modal-open #fullscreenBtn,
+    body.projeto-modal-open .btn-curriculo,
+    body.projeto-modal-open .btn-fixo-certificados,
+    body.projeto-modal-open .btn-voltar{
+      display:none !important;
+    }
+
+    .projeto-modal{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      z-index:10002;
+
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+
+      background:
+        radial-gradient(circle at center, rgba(37,99,235,.08), rgba(2,6,23,.90) 55%),
+        rgba(2,6,23,.94);
+
+      backdrop-filter:blur(10px);
+      transition:
+        opacity .45s ease,
+        visibility .45s ease;
+    }
+
+    .projeto-modal.ativo{
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+    }
+
+    /* Caixa principal do modal de projeto */
+    .projeto-modal-box{
+      position:relative;
+      width:min(1280px, 96vw);
+      height:min(88vh, 920px);
+      padding:18px;
+      border-radius:24px;
+
+      background:linear-gradient(180deg, rgba(15,23,42,.96), rgba(2,6,23,.98));
+      border:1px solid rgba(255,255,255,.08);
+
+      box-shadow:
+        0 30px 100px rgba(0,0,0,.70),
+        0 0 40px rgba(37,99,235,.12);
+
+      transform:translateY(30px) scale(.96);
+      opacity:0;
+
+      transition:
+        transform .55s cubic-bezier(.2,.8,.2,1),
+        opacity .45s ease;
+    }
+
+    .projeto-modal.ativo .projeto-modal-box{
+      transform:translateY(0) scale(1);
+      opacity:1;
+    }
+
+    /* Cabeçalho do modal do projeto */
+    .projeto-modal-topo{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:14px;
+      padding-right:52px;
+    }
+
+    .projeto-modal-topo h3{
+      color:#e0f2fe;
+      font-size:1.15rem;
+      margin:0;
+    }
+
+    /* Área de ações do topo */
+    .projeto-modal-acoes{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    /* Botão abrir em nova aba */
+    #abrirProjetoNovaAba{
+      text-decoration:none;
+      color:#fff;
+      background:#2563eb;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      transition:.25s ease;
+      white-space:nowrap;
+    }
+
+    #abrirProjetoNovaAba:hover{
+      background:#1d4ed8;
+    }
+
+    /* Botão fechar projeto */
+    .fechar-projeto{
+      position:absolute;
+      top:12px;
+      right:16px;
+      width:38px;
+      height:38px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      cursor:pointer;
+      z-index:3;
+
+      font-size:22px;
+      color:#93c5fd;
+      background:rgba(15,23,42,.72);
+      border:1px solid rgba(255,255,255,.10);
+
+      transition:
+        transform .25s ease,
+        background .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .fechar-projeto:hover{
+      transform:scale(1.08);
+      color:#fff;
+      background:rgba(37,99,235,.30);
+      box-shadow:0 0 18px rgba(59,130,246,.35);
+    }
+
+    /* Área do iframe do projeto */
+    .projeto-viewer-wrap{
+      width:100%;
+      height:calc(100% - 54px);
+      border-radius:18px;
+      overflow:hidden;
+      background:#0b1120;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.05),
+        0 0 0 1px rgba(255,255,255,.04);
+    }
+
+    .projeto-viewer-wrap iframe{
+      width:100%;
+      height:100%;
+      border:none;
+      background:#fff;
+    }
+
+    /* Responsividade do modal do projeto em telas menores */
+    @media (max-width: 700px){
+      .projeto-modal-topo{
+        flex-direction:column;
+        align-items:flex-start;
+        padding-right:0;
+      }
+
+      .projeto-modal-acoes{
+        width:100%;
+        justify-content:flex-start;
+        flex-wrap:wrap;
+      }
+
+      .projeto-modal-box{
+        height:min(86vh, 900px);
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- BOTÕES -->
+  <!-- =======================================================
+       BOTÃO DE TELA CHEIA
+  ======================================================== -->
   <button id="fullscreenBtn">⛶</button>
 
-
-
-  <!-- MODAL CERTIFICADOS -->
-<div class="modal-certificados" id="modalCertificados">
-  <div class="modal-conteudo">
-    <span class="fechar-modal" id="fecharCertificados">✕</span>
-    <!-- a imagem será criada via JS -->
-  </div>
-</div>
-
-<!-- MODAL DO VÍDEO -->
-<div class="video-modal" id="videoModal">
-  <div class="video-modal-box">
-    <span class="fechar-video" id="fecharVideoModal">✕</span>
-
-    <div class="video-player-wrap">
-      <iframe
-        id="videoPlayer"
-        src=""
-        title="Vídeo de apresentação"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
+  <!-- =======================================================
+       MODAL CERTIFICADOS
+  ======================================================== -->
+  <div class="modal-certificados" id="modalCertificados">
+    <div class="modal-conteudo">
+      <span class="fechar-modal" id="fecharCertificados">✕</span>
+      <!-- A imagem do certificado será inserida via JavaScript -->
     </div>
   </div>
-</div>
 
-<!-- MODAL CURRÍCULO -->
-<div class="curriculo-modal" id="curriculoModal">
-  <div class="curriculo-modal-box">
-    <span class="fechar-curriculo" id="fecharCurriculoModal">✕</span>
+  <!-- =======================================================
+       MODAL DO VÍDEO
+  ======================================================== -->
+  <div class="video-modal" id="videoModal">
+    <div class="video-modal-box">
+      <span class="fechar-video" id="fecharVideoModal">✕</span>
 
-    <div class="curriculo-viewer-wrap">
-      <iframe
-        id="curriculoViewer"
-        src=""
-        title="Currículo Adriano Moura">
-      </iframe>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DOS PROJETOS -->
-<div class="projeto-modal" id="projetoModal">
-  <div class="projeto-modal-box">
-    <div class="projeto-modal-topo">
-      <h3 id="projetoModalTitulo">Projeto</h3>
-
-      <div class="projeto-modal-acoes">
-        <a id="abrirProjetoNovaAba" href="#" target="_blank" rel="noopener noreferrer">
-          Abrir em nova aba
-        </a>
-        <span class="fechar-projeto" id="fecharProjetoModal">✕</span>
+      <div class="video-player-wrap">
+        <iframe
+          id="videoPlayer"
+          src=""
+          title="Vídeo de apresentação"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
       </div>
     </div>
+  </div>
 
-    <div class="projeto-viewer-wrap">
-      <iframe
-        id="projetoViewer"
-        src=""
-        title="Visualização do projeto"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
+  <!-- =======================================================
+       MODAL CURRÍCULO
+  ======================================================== -->
+  <div class="curriculo-modal" id="curriculoModal">
+    <div class="curriculo-modal-box">
+      <span class="fechar-curriculo" id="fecharCurriculoModal">✕</span>
+
+      <div class="curriculo-viewer-wrap">
+        <iframe
+          id="curriculoViewer"
+          src=""
+          title="Currículo Adriano Moura">
+        </iframe>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="btn-curriculo" id="abrirCurriculoModal">
-<img src="curriculo.png" alt="Currículo">
-</div>
+  <!-- =======================================================
+       MODAL DOS PROJETOS
+  ======================================================== -->
+  <div class="projeto-modal" id="projetoModal">
+    <div class="projeto-modal-box">
+      <div class="projeto-modal-topo">
+        <h3 id="projetoModalTitulo">Projeto</h3>
 
+        <div class="projeto-modal-acoes">
+          <a id="abrirProjetoNovaAba" href="#" target="_blank" rel="noopener noreferrer">
+            Abrir em nova aba
+          </a>
+          <span class="fechar-projeto" id="fecharProjetoModal">✕</span>
+        </div>
+      </div>
+
+      <div class="projeto-viewer-wrap">
+        <iframe
+          id="projetoViewer"
+          src=""
+          title="Visualização do projeto"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       BOTÃO FIXO DO CURRÍCULO
+  ======================================================== -->
+  <div class="btn-curriculo" id="abrirCurriculoModal">
+    <img src="curriculo.png" alt="Currículo">
+  </div>
+
+  <!-- =======================================================
+       HEADER
+  ======================================================== -->
   <header>
 
-<div class="video-avatar" id="abrirVideoModal">
-  <iframe
-    src="https://www.youtube.com/embed/5TLM6WUDZT0?autoplay=1&mute=1&loop=1&playlist=5TLM6WUDZT0&controls=0&modestbranding=1&rel=0"
-    title="Vídeo de apresentação"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-  ></iframe>
+    <!-- Avatar clicável que abre o modal do vídeo -->
+    <div class="video-avatar" id="abrirVideoModal">
+      <iframe
+        src="https://www.youtube.com/embed/5TLM6WUDZT0?autoplay=1&mute=1&loop=1&playlist=5TLM6WUDZT0&controls=0&modestbranding=1&rel=0"
+        title="Vídeo de apresentação"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+      ></iframe>
 
-  <img src="foto.jpg.jpg" class="foto">
-  <img src="filme.png" class="moldura">
-  <span class="play-text">VIDEO DE APRESENTACAO</span>
-</div>
+      <!-- Foto do usuário -->
+      <img src="foto.jpg.jpg" class="foto">
 
-  <h1>Portfólio Análise de Dados</h1>
-  <p class="nome">Seu Nome Aqui</p>
+      <!-- Moldura decorativa -->
+      <img src="filme.png" class="moldura">
 
-<div class="scroller">
-  <span>
-    Dashboards Profissionais • Power BI • DAX • Linguagem M • Power Query • Modelagem de Dados • ETL •
-    Python • Streamlit • Automação de Processos • n8n • APIs • Análise de Dados •
-    HTML • CSS • JavaScript • Sistemas Web
-  </span>
-</div>
+      <!-- Texto inferior do avatar -->
+      <span class="play-text">VIDEO DE APRESENTACAO</span>
+    </div>
 
-  <button class="btn-fixo-certificados">
-  <img src="certificados.png" alt="Certificados">
-</button>
+    <!-- Título do portfólio -->
+    <h1>Portfólio Análise de Dados</h1>
 
+    <!-- Nome do usuário -->
+    <p class="nome">Seu Nome Aqui</p>
+
+    <!-- Texto rolante com tecnologias -->
+    <div class="scroller">
+      <span>
+        Dashboards Profissionais • Power BI • DAX • Linguagem M • Power Query • Modelagem de Dados • ETL •
+        Python • Streamlit • Automação de Processos • n8n • APIs • Análise de Dados •
+        HTML • CSS • JavaScript • Sistemas Web
+      </span>
+    </div>
+
+    <!-- Botão dos certificados -->
+    <button class="btn-fixo-certificados">
+      <img src="certificados.png" alt="Certificados">
+    </button>
 
   </header>
 
+  <!-- =======================================================
+       CONTEÚDO PRINCIPAL DOS PROJETOS
+  ======================================================== -->
   <main>
-  <section class="grid" id="gridProjetos"></section>
-
+    <section class="grid" id="gridProjetos"></section>
   </main>
 
-<section class="certificados" id="secaoCertificados" style="display:none;">
- 
+  <!-- =======================================================
+       SEÇÃO DE CERTIFICADOS
+       Inicia escondida
+  ======================================================== -->
+  <section class="certificados" id="secaoCertificados" style="display:none;">
 
-<button id="voltarProjetos" class="btn-voltar">
-  <img src="voltar.png" alt="Voltar">
-</button>
+    <!-- Botão para voltar da seção de certificados para projetos -->
+    <button id="voltarProjetos" class="btn-voltar">
+      <img src="voltar.png" alt="Voltar">
+    </button>
 
+    <!-- Grid onde os certificados serão inseridos via JS -->
+    <div class="grid" id="gridCertificados"></div>
+  </section>
 
-  <div class="grid" id="gridCertificados"></div>
-</section>
-
-
-  
+  <!-- Estrutura mantida exatamente como no original -->
   </div>
 </section>
 
-
+  <!-- =======================================================
+       FOOTER SOCIAL
+  ======================================================== -->
   <footer class="social-footer">
     <a href="https://www.linkedin.com/" target="_blank">
       <img src="linkedin.png" alt="LinkedIn">
@@ -1226,422 +1383,476 @@ body.projeto-modal-open .btn-voltar{
     </a>
 
     <a href="https://wa.me/5541987530974" target="_blank">
-    <img src="whatsapp.png">
-  </a>
-
+      <img src="whatsapp.png">
+    </a>
   </footer>
 
-
-
   <script>
-  const projetos = [
-
-    { 
-      titulo:"DRE Avançada",
-      tipo:"powerbi",
-      descricao:"Dashboard financeiro com DRE dinâmica, indicadores e análise gerencial.",
-      imagem:"dre.png",
-      link:"https://app.powerbi.com/view?r=eyJrIjoiYjAwNjZhOTAtMDFmYy00OGZmLTk2MTItNGE2MzIxMDMyMmQ0IiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
-    },
-
-    {
-    titulo:"Cotação de Moedas (Python)",
-    tipo:"python",
-    descricao:"Aplicação web em Python, converte moedas em tempo real. Desenvolvida com Streamlit e publicada na nuvem.",
-    imagem:"python_dashboard.png",
-    link:"https://cotacao-moedas-iextzmx3rwfnvqwfnfllje.streamlit.app/"
-    },
-
-    {
-      titulo:"Dashboard em Excel",
-      tipo:"excel",
-      descricao:"Dashboard financeiro desenvolvido em Excel.",
-      imagem:"dreexcel.png",
-      link:"https://1drv.ms/x/c/5b956d6c894d24fb/IQAbrWH6sRiAQpBSYo6eDo2iAWX-lJkmJm_ybuEa_q3VUaE?e=XaNhea"
-    },
-    
-    {
-     titulo:"FinanSys ERP",
-    tipo:"web",
-    descricao:"Sistema financeiro empresarial para gestão de custos, receitas e controle financeiro.",
-    imagem:"finansys.png",
-    link:"https://adrianomourafreitas-wq.github.io/financas/"
-    },
+    /* =========================================================
+       ARRAY DE PROJETOS
+       Cada objeto representa um card do portfólio
+    ========================================================= */
+    const projetos = [
 
       {
-      titulo:"Publicidade",
-      tipo:"powerpoint",
-      descricao:"Publicidade e Propaganda.",
-      imagem:"publicidade_powerpoint.png",
-      link:"https://1drv.ms/p/c/5b956d6c894d24fb/IQC6nmaca9T-S7Bvoc9e35o4AZxgp-dhboiwnJ4CRmzakvo?e=fJ2QrJ"
-    },
+        titulo:"DRE Avançada",
+        tipo:"powerbi",
+        descricao:"Dashboard financeiro com DRE dinâmica, indicadores e análise gerencial.",
+        imagem:"dre.png",
+        link:"https://app.powerbi.com/view?r=eyJrIjoiYjAwNjZhOTAtMDFmYy00OGZmLTk2MTItNGE2MzIxMDMyMmQ0IiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
+      },
 
-    {
-      titulo:"Comercial",
-      tipo:"powerbi",
-      descricao:"Análise Comercial, metas e resultados.",
-      imagem:"comercial.png",
-      link:"https://app.powerbi.com/view?r=eyJrIjoiMmE3MTk4ZmUtYmYyOS00NmRmLTg0MzgtYWU1OTY2NzU4YTI1IiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
-    },
+      {
+        titulo:"Cotação de Moedas (Python)",
+        tipo:"python",
+        descricao:"Aplicação web em Python, converte moedas em tempo real. Desenvolvida com Streamlit e publicada na nuvem.",
+        imagem:"python_dashboard.png",
+        link:"https://cotacao-moedas-iextzmx3rwfnvqwfnfllje.streamlit.app/"
+      },
 
+      {
+        titulo:"Dashboard em Excel",
+        tipo:"excel",
+        descricao:"Dashboard financeiro desenvolvido em Excel.",
+        imagem:"dreexcel.png",
+        link:"https://1drv.ms/x/c/5b956d6c894d24fb/IQAbrWH6sRiAQpBSYo6eDo2iAWX-lJkmJm_ybuEa_q3VUaE?e=XaNhea"
+      },
 
-    {
-      titulo:"Recursos Humanos",
-      tipo:"powerbi",
-      descricao:"Indicadores de RH, turnover e headcount.",
-      imagem:"RH.png",
-      link:"https://app.powerbi.com/view?r=eyJrIjoiNDAzZWMwNTItZDZkZi00ODc3LTg2OWItMGJjMGIzNDlkMGIzIiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
-    },
+      {
+        titulo:"FinanSys ERP",
+        tipo:"web",
+        descricao:"Sistema financeiro empresarial para gestão de custos, receitas e controle financeiro.",
+        imagem:"finansys.png",
+        link:"https://adrianomourafreitas-wq.github.io/financas/"
+      },
 
-    {
-      titulo:"Pokémon",
-      tipo:"powerbi",
-      descricao:"Batalha de Poderes.",
-      imagem:"pokemon.png",
-      link:"https://app.powerbi.com/view?r=eyJrIjoiZmU2MGJkZTAtZTM3MC00MGViLWE5OWQtZjYyZTIyNWFmYjQ2IiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
-    },
+      {
+        titulo:"Publicidade",
+        tipo:"powerpoint",
+        descricao:"Publicidade e Propaganda.",
+        imagem:"publicidade_powerpoint.png",
+        link:"https://1drv.ms/p/c/5b956d6c894d24fb/IQC6nmaca9T-S7Bvoc9e35o4AZxgp-dhboiwnJ4CRmzakvo?e=fJ2QrJ"
+      },
 
-    {
-      titulo:"Vendas",
-      tipo:"powerbi",
-      descricao:"Performance e Metas.",
-      imagem:"vendas.png",
-      link:"https://app.powerbi.com/view?r=eyJrIjoiMjkyY2RiYmItZGE3Ny00M2Y0LTkyNzEtMTZhODI3OTBhMGZjIiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
-    },
+      {
+        titulo:"Comercial",
+        tipo:"powerbi",
+        descricao:"Análise Comercial, metas e resultados.",
+        imagem:"comercial.png",
+        link:"https://app.powerbi.com/view?r=eyJrIjoiMmE3MTk4ZmUtYmYyOS00NmRmLTg0MzgtYWU1OTY2NzU4YTI1IiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
+      },
 
-    {
-      titulo:"Análise de Combustivel",
-      tipo:"powerbi",
-      descricao:"Controle de Consumo Mês Atual x Mês Anterior.",
-      imagem:"combustivel.png",
-      link:"https://app.powerbi.com/view?r=eyJrIjoiYTQ2MjFlOTQtZGFkOS00OWJhLTlhZmItNTkxMTJlNGE0NjE2IiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
-    },
+      {
+        titulo:"Recursos Humanos",
+        tipo:"powerbi",
+        descricao:"Indicadores de RH, turnover e headcount.",
+        imagem:"RH.png",
+        link:"https://app.powerbi.com/view?r=eyJrIjoiNDAzZWMwNTItZDZkZi00ODc3LTg2OWItMGJjMGIzNDlkMGIzIiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
+      },
 
-    {
-      titulo:"Análise Comercial",
-      tipo:"powerbi",
-      descricao:"Análise de Vendas Mês Atual x Mês Anterior.",
-      imagem:"analisecomercial.png",
-      link:"https://app.powerbi.com/view?r=eyJrIjoiY2VhY2VlMGUtYWJlNS00MTUwLTlhMWUtZDNkZmM2ZWMzZDhhIiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
-    },
+      {
+        titulo:"Pokémon",
+        tipo:"powerbi",
+        descricao:"Batalha de Poderes.",
+        imagem:"pokemon.png",
+        link:"https://app.powerbi.com/view?r=eyJrIjoiZmU2MGJkZTAtZTM3MC00MGViLWE5OWQtZjYyZTIyNWFmYjQ2IiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
+      },
 
-    {
-      titulo:"Financeiro com DRE",
-      tipo:"powerbi",
-      descricao:"Painel financeiro focado em DRE, oferecendo visão clara.",
-      imagem:"drefinanceiro.png",
-      link:"https://app.powerbi.com/view?r=eyJrIjoiNmNmOGRmZDQtZGJiNy00MjU3LThlYjItMDY2NjYwNDIwZjllIiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
-    },
+      {
+        titulo:"Vendas",
+        tipo:"powerbi",
+        descricao:"Performance e Metas.",
+        imagem:"vendas.png",
+        link:"https://app.powerbi.com/view?r=eyJrIjoiMjkyY2RiYmItZGE3Ny00M2Y0LTkyNzEtMTZhODI3OTBhMGZjIiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
+      },
+
+      {
+        titulo:"Análise de Combustivel",
+        tipo:"powerbi",
+        descricao:"Controle de Consumo Mês Atual x Mês Anterior.",
+        imagem:"combustivel.png",
+        link:"https://app.powerbi.com/view?r=eyJrIjoiYTQ2MjFlOTQtZGFkOS00OWJhLTlhZmItNTkxMTJlNGE0NjE2IiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
+      },
+
+      {
+        titulo:"Análise Comercial",
+        tipo:"powerbi",
+        descricao:"Análise de Vendas Mês Atual x Mês Anterior.",
+        imagem:"analisecomercial.png",
+        link:"https://app.powerbi.com/view?r=eyJrIjoiY2VhY2VlMGUtYWJlNS00MTUwLTlhMWUtZDNkZmM2ZWMzZDhhIiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
+      },
+
+      {
+        titulo:"Financeiro com DRE",
+        tipo:"powerbi",
+        descricao:"Painel financeiro focado em DRE, oferecendo visão clara.",
+        imagem:"drefinanceiro.png",
+        link:"https://app.powerbi.com/view?r=eyJrIjoiNmNmOGRmZDQtZGJiNy00MjU3LThlYjItMDY2NjYwNDIwZjllIiwidCI6ImIwZGU5NTg3LTZiN2ItNDRjZi04ZmU4LTdlZThhNTdhMTBiZCJ9"
+      },
 
     ];
 
-  const certificados = [
-  { titulo: "Fundamentos DAX", imagem: "01.fundamentos-dax.png" },
-  { titulo: "Design de Dashboards", imagem: "02.Design-de-Dashboards.png" },
-  { titulo: "Primeiros passos com Python", imagem: "03.Primeiros-passos-com-Python.png" }
-  ];
+    /* =========================================================
+       ARRAY DE CERTIFICADOS
+    ========================================================= */
+    const certificados = [
+      { titulo: "Fundamentos DAX", imagem: "01.fundamentos-dax.png" },
+      { titulo: "Design de Dashboards", imagem: "02.Design-de-Dashboards.png" },
+      { titulo: "Primeiros passos com Python", imagem: "03.Primeiros-passos-com-Python.png" }
+    ];
 
-  function renderizarCertificados() {
-  const gridCertificados = document.getElementById("gridCertificados");
-  const modal = document.getElementById("modalCertificados");
-  const viewerCertificado = document.getElementById("viewerCertificado");
+    /* =========================================================
+       FUNÇÃO: renderizarCertificados
+       Cria os cards de certificados dinamicamente
+    ========================================================= */
+    function renderizarCertificados() {
+      const gridCertificados = document.getElementById("gridCertificados");
+      const modal = document.getElementById("modalCertificados");
+      const viewerCertificado = document.getElementById("viewerCertificado");
 
-  gridCertificados.innerHTML = "";
+      /* Limpa o grid antes de renderizar novamente */
+      gridCertificados.innerHTML = "";
 
-  certificados.forEach(cert => {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.style.cursor = "pointer";
+      /* Percorre o array de certificados */
+      certificados.forEach(cert => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.cursor = "pointer";
 
-    card.innerHTML = `
-      <h3>${cert.titulo}</h3>
-      <p>Clique para visualizar</p>
-    `;
+        /* Conteúdo do card */
+        card.innerHTML = `
+          <h3>${cert.titulo}</h3>
+          <p>Clique para visualizar</p>
+        `;
 
-  card.addEventListener("click", () => {
-  const container = document.querySelector(".modal-conteudo");
+        /* Ao clicar em um certificado, abre o modal com a imagem */
+        card.addEventListener("click", () => {
+          const container = document.querySelector(".modal-conteudo");
 
-  // remove imagem antiga (se existir)
-  const imgAntiga = document.getElementById("viewerCertificado");
-  if (imgAntiga) imgAntiga.remove();
+          /* Remove imagem antiga, se existir */
+          const imgAntiga = document.getElementById("viewerCertificado");
+          if (imgAntiga) imgAntiga.remove();
 
-  // cria nova imagem
-  const novaImg = document.createElement("img");
-  novaImg.id = "viewerCertificado";
-  novaImg.src = cert.imagem;
-  novaImg.style.display = "block";
+          /* Cria nova imagem dinamicamente */
+          const novaImg = document.createElement("img");
+          novaImg.id = "viewerCertificado";
+          novaImg.src = cert.imagem;
+          novaImg.style.display = "block";
 
-  container.appendChild(novaImg);
+          container.appendChild(novaImg);
 
-  // 🔑 ESCONDE OS BOTÕES
-  document.body.classList.add("certificado-aberto");
+          /* Esconde botões da interface enquanto o certificado estiver aberto */
+          document.body.classList.add("certificado-aberto");
 
-  modal.classList.add("ativo");
-  });
+          /* Ativa o modal */
+          modal.classList.add("ativo");
+        });
 
+        /* Adiciona o card no grid */
+        gridCertificados.appendChild(card);
+      });
+    }
 
-    gridCertificados.appendChild(card);
-  });
-  }
+    /* =========================================================
+       RENDERIZAÇÃO INICIAL DOS PROJETOS
+    ========================================================= */
+    const gridProjetos = document.getElementById("gridProjetos");
+    projetos.forEach(p => criarCard(p, gridProjetos));
 
+    /* =========================================================
+       FUNÇÃO: criarCard
+       Cria cada card de projeto
+    ========================================================= */
+    function criarCard(p, container){
 
-  const gridProjetos = document.getElementById("gridProjetos");
-  projetos.forEach(p => criarCard(p, gridProjetos));
+      /* Mapeamento das logos de acordo com o tipo do projeto */
+      const logos = {
+        powerbi: "powerbi.png",
+        excel: "excel.png",
+        python: "python.png",
+        sql: "sql.png",
+        powerpoint: "powerpoint.png",
+        web: "web.png"
+      };
 
+      /* Gera a logo somente se o projeto tiver tipo */
+      const logoHTML = p.tipo
+        ? `<div class="logo-tipo"><img src="${logos[p.tipo]}" alt="${p.tipo}"></div>`
+        : "";
 
-function criarCard(p, container){
+      /* Cria o elemento card */
+      const card = document.createElement("div");
+      card.className = "card";
 
-  const logos = {
-    powerbi: "powerbi.png",
-    excel: "excel.png",
-    python: "python.png",
-    sql: "sql.png",
-    powerpoint: "powerpoint.png",
-    web: "web.png"
-  };
+      /* HTML interno do card */
+      card.innerHTML = `
+        ${logoHTML}
+        <div class="image-box"><img src="${p.imagem}" alt="${p.titulo}"></div>
+        <h3>${p.titulo}</h3>
+        <p>${p.descricao}</p>
+        <div class="card-footer">
+          <button type="button" class="btn-abrir-projeto">Abrir</button>
+        </div>
+      `;
 
-  const logoHTML = p.tipo
-    ? `<div class="logo-tipo"><img src="${logos[p.tipo]}" alt="${p.tipo}"></div>`
-    : "";
+      /* Evento de clique para abrir o projeto no modal */
+      card.querySelector(".btn-abrir-projeto").addEventListener("click", () => {
+        abrirProjetoNoModal(p);
+      });
 
-  const card = document.createElement("div");
-  card.className = "card";
+      /* Adiciona o card no container recebido */
+      container.appendChild(card);
+    }
 
-  card.innerHTML = `
-    ${logoHTML}
-    <div class="image-box"><img src="${p.imagem}" alt="${p.titulo}"></div>
-    <h3>${p.titulo}</h3>
-    <p>${p.descricao}</p>
-    <div class="card-footer">
-      <button type="button" class="btn-abrir-projeto">Abrir</button>
-    </div>
-  `;
+    /* =========================================================
+       BOTÃO FULLSCREEN
+       Alterna entre tela cheia e modo normal
+    ========================================================= */
+    document.getElementById("fullscreenBtn").onclick=()=>{
+      document.fullscreenElement
+        ? document.exitFullscreen()
+        : document.documentElement.requestFullscreen();
+    };
 
-  card.querySelector(".btn-abrir-projeto").addEventListener("click", () => {
-    abrirProjetoNoModal(p);
-  });
+    /* =========================================================
+       EFEITO DE ESCALA DOS CARDS NO SCROLL
+    ========================================================= */
+    const cards = document.querySelectorAll(".card");
 
-  container.appendChild(card);
-}
+    window.addEventListener("scroll", () => {
+      const center = window.innerHeight / 2;
 
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height / 2;
 
+        const distance = Math.abs(center - cardCenter);
 
-  document.getElementById("fullscreenBtn").onclick=()=>{
-  document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-  };
+        /* Quanto mais longe do centro, menor o card fica */
+        let scale = 1 - (distance / window.innerHeight) * 0.35;
 
-  const cards = document.querySelectorAll(".card");
+        /* Limita o tamanho mínimo e máximo */
+        scale = Math.max(0.75, Math.min(1, scale));
 
-  window.addEventListener("scroll", () => {
-    const center = window.innerHeight / 2;
-
-    cards.forEach(card => {
-      const rect = card.getBoundingClientRect();
-      const cardCenter = rect.top + rect.height / 2;
-
-      const distance = Math.abs(center - cardCenter);
-
-      // Quanto mais longe do centro, menor fica
-      let scale = 1 - (distance / window.innerHeight) * 0.35;
-
-      // Limites de tamanho
-      scale = Math.max(0.75, Math.min(1, scale));
-
-      card.style.transform = `translateY(-4px) scale(${scale})`;
-
+        card.style.transform = `translateY(-4px) scale(${scale})`;
+      });
     });
-  });
 
+    /* =========================================================
+       CONTROLES DA ÁREA DE CERTIFICADOS
+    ========================================================= */
+    const btnCertificados = document.querySelector(".btn-fixo-certificados");
+    const secaoCertificados = document.getElementById("secaoCertificados");
+    const btnVoltar = document.getElementById("voltarProjetos");
+    const mainProjetos = document.querySelector("main");
 
-const btnCertificados = document.querySelector(".btn-fixo-certificados");
-const secaoCertificados = document.getElementById("secaoCertificados");
-const btnVoltar = document.getElementById("voltarProjetos");
-const mainProjetos = document.querySelector("main");
+    /* =========================================================
+       ABRIR CERTIFICADOS
+    ========================================================= */
+    btnCertificados.addEventListener("click", () => {
 
-// 👉 ABRIR CERTIFICADOS
-btnCertificados.addEventListener("click", () => {
+      /* Esconde a grade principal dos projetos */
+      document.getElementById("gridProjetos").style.display = "none";
 
-  // esconder grid de projetos (AGORA É UM SÓ)
-  document.getElementById("gridProjetos").style.display = "none";
+      /* Mostra a seção de certificados */
+      secaoCertificados.style.display = "block";
 
-  // mostrar certificados
-  secaoCertificados.style.display = "block";
+      /* Renderiza os certificados dinamicamente */
+      renderizarCertificados();
 
-  // renderizar os cards
-  renderizarCertificados();
+      /* Rola para o topo da página */
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-  // rolar para o topo
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+    /* =========================================================
+       VOLTAR DOS CERTIFICADOS PARA PROJETOS
+    ========================================================= */
+    btnVoltar.addEventListener("click", () => {
 
+      /* Esconde a seção de certificados */
+      secaoCertificados.style.display = "none";
 
+      /* Mostra novamente os projetos */
+      document.getElementById("gridProjetos").style.display = "grid";
 
-btnVoltar.addEventListener("click", () => {
+      /* Volta ao topo */
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-  // esconder certificados
-  secaoCertificados.style.display = "none";
+    /* =========================================================
+       CONTROLE DO MODAL DE CERTIFICADOS
+    ========================================================= */
+    const modalCertificados = document.getElementById("modalCertificados");
+    const fecharCertificados = document.getElementById("fecharCertificados");
 
-  // mostrar grid de projetos novamente
-  document.getElementById("gridProjetos").style.display = "grid";
+    /* Fecha modal ao clicar no X */
+    fecharCertificados.addEventListener("click", () => {
+      modalCertificados.classList.remove("ativo");
 
-  // rolar para o topo
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+      /* Remove a classe que escondia os botões */
+      document.body.classList.remove("certificado-aberto");
 
+      /* Remove a imagem atual do certificado */
+      const img = document.getElementById("viewerCertificado");
+      if (img) img.remove();
+    });
 
-const modalCertificados = document.getElementById("modalCertificados");
-const fecharCertificados = document.getElementById("fecharCertificados");
+    /* Fecha modal clicando fora da caixa */
+    modalCertificados.addEventListener("click", (e) => {
+      if (e.target === modalCertificados) {
+        modalCertificados.classList.remove("ativo");
 
+        document.body.classList.remove("certificado-aberto");
 
-// fechar modal no X
-fecharCertificados.addEventListener("click", () => {
-  modalCertificados.classList.remove("ativo");
+        const img = document.getElementById("viewerCertificado");
+        if (img) img.remove();
+      }
+    });
 
-  // remove classe que escondia botões
-  document.body.classList.remove("certificado-aberto");
+    /* =========================================================
+       MODAL DO VÍDEO
+    ========================================================= */
+    const abrirVideoModal = document.getElementById("abrirVideoModal");
+    const videoModal = document.getElementById("videoModal");
+    const fecharVideoModal = document.getElementById("fecharVideoModal");
+    const videoPlayer = document.getElementById("videoPlayer");
 
-  // remove a imagem atual
-  const img = document.getElementById("viewerCertificado");
-  if (img) img.remove();
-});
+    /* URL do vídeo que será carregado no modal */
+    const videoURL = "https://www.youtube.com/embed/5TLM6WUDZT0?autoplay=1&rel=0&modestbranding=1";
 
-// fechar clicando fora do modal
-modalCertificados.addEventListener("click", (e) => {
-  if (e.target === modalCertificados) {
-    modalCertificados.classList.remove("ativo");
+    /* Abre o modal de vídeo */
+    abrirVideoModal.addEventListener("click", () => {
+      document.body.classList.add("video-modal-open");
+      videoPlayer.src = videoURL;
+      videoModal.classList.add("ativo");
+    });
 
-    document.body.classList.remove("certificado-aberto");
+    /* Função centralizada para fechar o modal do vídeo */
+    function fecharModalDeVideo(){
+      videoModal.classList.remove("ativo");
+      document.body.classList.remove("video-modal-open");
 
-    const img = document.getElementById("viewerCertificado");
-    if (img) img.remove();
-  }
-});
+      /* Limpa o src depois do fechamento para parar o vídeo */
+      setTimeout(() => {
+        videoPlayer.src = "";
+      }, 350);
+    }
 
-/* =========================
-   MODAL DO VÍDEO
-========================= */
-const abrirVideoModal = document.getElementById("abrirVideoModal");
-const videoModal = document.getElementById("videoModal");
-const fecharVideoModal = document.getElementById("fecharVideoModal");
-const videoPlayer = document.getElementById("videoPlayer");
+    /* Fecha no botão X */
+    fecharVideoModal.addEventListener("click", fecharModalDeVideo);
 
-const videoURL = "https://www.youtube.com/embed/5TLM6WUDZT0?autoplay=1&rel=0&modestbranding=1";
+    /* Fecha clicando fora da caixa */
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) {
+        fecharModalDeVideo();
+      }
+    });
 
-abrirVideoModal.addEventListener("click", () => {
-  document.body.classList.add("video-modal-open");
-  videoPlayer.src = videoURL;
-  videoModal.classList.add("ativo");
-});
+    /* Fecha com tecla ESC */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && videoModal.classList.contains("ativo")) {
+        fecharModalDeVideo();
+      }
+    });
 
-function fecharModalDeVideo(){
-  videoModal.classList.remove("ativo");
-  document.body.classList.remove("video-modal-open");
+    /* =========================================================
+       MODAL CURRÍCULO
+    ========================================================= */
+    const abrirCurriculoModal = document.getElementById("abrirCurriculoModal");
+    const curriculoModal = document.getElementById("curriculoModal");
+    const fecharCurriculoModal = document.getElementById("fecharCurriculoModal");
+    const curriculoViewer = document.getElementById("curriculoViewer");
 
-  setTimeout(() => {
-    videoPlayer.src = "";
-  }, 350);
-}
+    /* Caminho do PDF do currículo */
+    const curriculoURL = "curriculo.pdf";
 
-fecharVideoModal.addEventListener("click", fecharModalDeVideo);
+    /* Abre o modal do currículo */
+    abrirCurriculoModal.addEventListener("click", () => {
+      document.body.classList.add("curriculo-modal-open");
+      curriculoViewer.src = curriculoURL;
+      curriculoModal.classList.add("ativo");
+    });
 
-videoModal.addEventListener("click", (e) => {
-  if (e.target === videoModal) {
-    fecharModalDeVideo();
-  }
-});
+    /* Fecha modal do currículo */
+    function fecharModalCurriculo(){
+      curriculoModal.classList.remove("ativo");
+      document.body.classList.remove("curriculo-modal-open");
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && videoModal.classList.contains("ativo")) {
-    fecharModalDeVideo();
-  }
-});
+      /* Limpa o iframe após o fechamento */
+      setTimeout(() => {
+        curriculoViewer.src = "";
+      }, 300);
+    }
 
-/* =========================
-   MODAL CURRÍCULO
-========================= */
-const abrirCurriculoModal = document.getElementById("abrirCurriculoModal");
-const curriculoModal = document.getElementById("curriculoModal");
-const fecharCurriculoModal = document.getElementById("fecharCurriculoModal");
-const curriculoViewer = document.getElementById("curriculoViewer");
+    /* Fecha no botão X */
+    fecharCurriculoModal.addEventListener("click", fecharModalCurriculo);
 
-const curriculoURL = "curriculo.pdf";
+    /* Fecha clicando fora */
+    curriculoModal.addEventListener("click", (e) => {
+      if (e.target === curriculoModal) {
+        fecharModalCurriculo();
+      }
+    });
 
-abrirCurriculoModal.addEventListener("click", () => {
-  document.body.classList.add("curriculo-modal-open");
-  curriculoViewer.src = curriculoURL;
-  curriculoModal.classList.add("ativo");
-});
+    /* Fecha com ESC */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && curriculoModal.classList.contains("ativo")) {
+        fecharModalCurriculo();
+      }
+    });
 
-function fecharModalCurriculo(){
-  curriculoModal.classList.remove("ativo");
-  document.body.classList.remove("curriculo-modal-open");
+    /* =========================================================
+       MODAL DOS PROJETOS
+    ========================================================= */
+    const projetoModal = document.getElementById("projetoModal");
+    const fecharProjetoModal = document.getElementById("fecharProjetoModal");
+    const projetoViewer = document.getElementById("projetoViewer");
+    const projetoModalTitulo = document.getElementById("projetoModalTitulo");
+    const abrirProjetoNovaAba = document.getElementById("abrirProjetoNovaAba");
 
-  setTimeout(() => {
-    curriculoViewer.src = "";
-  }, 300);
-}
+    /* Abre o projeto dentro do modal */
+    function abrirProjetoNoModal(projeto){
+      document.body.classList.add("projeto-modal-open");
 
-fecharCurriculoModal.addEventListener("click", fecharModalCurriculo);
+      /* Atualiza título e link externo */
+      projetoModalTitulo.textContent = projeto.titulo;
+      abrirProjetoNovaAba.href = projeto.link;
 
-curriculoModal.addEventListener("click", (e) => {
-  if (e.target === curriculoModal) {
-    fecharModalCurriculo();
-  }
-});
+      /* Usa embed se existir; senão usa o link normal */
+      projetoViewer.src = projeto.embed || projeto.link;
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && curriculoModal.classList.contains("ativo")) {
-    fecharModalCurriculo();
-  }
-});
+      /* Mostra o modal */
+      projetoModal.classList.add("ativo");
+    }
 
-/* =========================
-   MODAL DOS PROJETOS
-========================= */
-const projetoModal = document.getElementById("projetoModal");
-const fecharProjetoModal = document.getElementById("fecharProjetoModal");
-const projetoViewer = document.getElementById("projetoViewer");
-const projetoModalTitulo = document.getElementById("projetoModalTitulo");
-const abrirProjetoNovaAba = document.getElementById("abrirProjetoNovaAba");
+    /* Fecha o modal do projeto */
+    function fecharModalProjeto(){
+      projetoModal.classList.remove("ativo");
+      document.body.classList.remove("projeto-modal-open");
 
-function abrirProjetoNoModal(projeto){
-  document.body.classList.add("projeto-modal-open");
+      /* Limpa iframe após o fechamento */
+      setTimeout(() => {
+        projetoViewer.src = "";
+      }, 300);
+    }
 
-  projetoModalTitulo.textContent = projeto.titulo;
-  abrirProjetoNovaAba.href = projeto.link;
+    /* Fecha no botão X */
+    fecharProjetoModal.addEventListener("click", fecharModalProjeto);
 
-  // usa link embed se existir; senão usa o link normal
-  projetoViewer.src = projeto.embed || projeto.link;
+    /* Fecha clicando fora */
+    projetoModal.addEventListener("click", (e) => {
+      if (e.target === projetoModal) {
+        fecharModalProjeto();
+      }
+    });
 
-  projetoModal.classList.add("ativo");
-}
-
-function fecharModalProjeto(){
-  projetoModal.classList.remove("ativo");
-  document.body.classList.remove("projeto-modal-open");
-
-  setTimeout(() => {
-    projetoViewer.src = "";
-  }, 300);
-}
-
-fecharProjetoModal.addEventListener("click", fecharModalProjeto);
-
-projetoModal.addEventListener("click", (e) => {
-  if (e.target === projetoModal) {
-    fecharModalProjeto();
-  }
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && projetoModal.classList.contains("ativo")) {
-    fecharModalProjeto();
-  }
-});
-
-
+    /* Fecha com ESC */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && projetoModal.classList.contains("ativo")) {
+        fecharModalProjeto();
+      }
+    });
   </script>
 
-  </body>
-  </html>
-
+</body>
+</html>
